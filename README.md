@@ -1,4 +1,4 @@
-﻿# COMP 3123 Assignment 2 â€” PeopleDesk
+﻿# COMP 3123 Assignment 2  PeopleDesk
 
 A secure MERN employee directory. The React app calls an Express API; only the API connects to MongoDB. Each employee is tied to the authenticated user on the server.
 
@@ -67,13 +67,46 @@ Signup hashes passwords with bcrypt. Login returns a JWT. The frontend stores th
 
 Routes: `/login`, `/signup`, `/employees`, `/employees/add`, `/employees/:id`, `/employees/:id/edit`, plus a not-found screen. Employee forms use `FormData`; search calls the server API. The UI includes loading, empty and error states, image preview, upload limits, delete confirmation, responsive layouts, and friendly 401/409/400/403/404/429/network messages.
 
-## Validation and evidence
+## Assignment submission checklist
 
-The updated Postman collection is `backend/postman/COMP3123_Assignment2.postman_collection.json`. It retains the A1 signup/login, validation, rate-limit and two-user API scenarios, and adds the A2 search and picture upload requests. Test both expected successes and failures.
+The assignment submission asks for the following items:
 
-For the required UI security demonstration, create User A and User B in separate browser sessions, add at least one employee under each, then check each account's list/search and attempt to open the other account's employee URL. Verify view/update/delete are rejected by the API. Also capture screenshots for logged-out redirects, invalid login, duplicate signup, invalid/oversized image, 429, health, database ownership/hash, and local logs. Use test-only credentials and redact personal information.
+- A ZIP of the backend Node.js application.
+- A ZIP of the frontend React application.
+- One screenshot showing data in MongoDB.
+- Five to eight screenshots showing REST API tests in Postman.
+- Five to eight screenshots showing React CRUD screens.
+- Two to three screenshots showing search.
+- GitHub repositories for the backend and frontend applications.
+- The `docker-compose.yml` file for MongoDB, backend and frontend containers.
 
-Logs are written to `backend/logs/app.log` and `backend/logs/error.log` locally (Compose volume `backend-logs`). `GET /health` reports the API uptime, timestamp and MongoDB connection state.
+Keep `.env`, database credentials, JWTs and real personal information out of screenshots and ZIP files. Include `.env.example` so the project can be configured, but do not include your actual `.env`. Exclude `node_modules` from the ZIP files; dependencies can be installed from the package files.
+
+## Postman and screenshot evidence
+
+The Postman collection is `backend/postman/COMP3123_Assignment2.postman_collection.json`. It contains signup/login, employee CRUD, validation, ID errors, rate limiting, two-user ownership, search and picture upload requests. Run requests against the same backend and MongoDB used by the React app.
+
+A clear set of seven Postman screenshots is:
+
+1. Successful signup (`201`).
+2. Successful login (`200`).
+3. Create employee (`201`).
+4. Get all employees (`200`).
+5. Get one employee by ID (`200`).
+6. Update employee (`200`).
+7. Delete employee (`204`).
+
+Show the request and response status/body where possible. Include at least one expected failure (for example, missing JWT or invalid input) if it fits within the requested five-to-eight screenshots. Redact the login JWT and any saved token variables before capturing images; never submit a bearer token.
+
+For React CRUD, capture five to eight screens that demonstrate the workflow: the employee directory, the add form, the directory after creating a record, the employee detail page, the edit form, the updated record, and the directory after deleting the test record. This is seven screenshots when each state is captured separately. Use test data.
+
+For search, capture two or three screens showing filtered results (for example, by department and by position). A no-results search can be used as a third screen if useful.
+
+For the MongoDB screenshot, create a test user and employee first. Open mongo-express at `http://localhost:8081`, select the `comp3123_assignment2` database, then the `employees` collection and show a sample document. The original Compose setup keeps MongoDB private from the host; mongo-express can view it without exposing port `27017`. If using MongoDB Compass instead, only add a temporary `27017:27017` mapping while capturing the screenshot, then remove it and restart Compose. Hide password hashes and secrets.
+
+The assignment also calls for a screenshot of the UI security demonstration. For that check, create User A and User B in separate browser sessions, add an employee under each, then verify that each user's list/search only shows their own employees. Try opening the other user's employee URL and verify view/update/delete are rejected by the API. Other useful negative cases include a logged-out redirect, invalid login, duplicate signup, invalid or oversized image, and rate limiting (`429`). Follow the instructor's requirements if the screenshot categories overlap.
+
+Logs are written to `backend/logs/app.log` and `backend/logs/error.log` locally (Compose volume `backend-logs`). `GET /health` reports API uptime, timestamp and MongoDB connection state. Use test-only credentials and redact personal information in evidence.
 
 ## AI and academic integrity
 
